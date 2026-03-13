@@ -1,0 +1,859 @@
+<!DOCTYPE index.html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula Completa — Respuesta Metabólica al Traumatismo Quirúrgico</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f0f4ff;font-family:'Nunito',sans-serif;color:#1e293b;min-height:100vh}
+:root{
+  --azul:#1e3a5f;--azul2:#2563eb;--azul-bg:#eff6ff;--azul-bx:#bfdbfe;
+  --verde:#15803d;--verde-bg:#f0fdf4;--verde-bx:#86efac;
+  --laranja:#ea580c;--laranja-bg:#fff7ed;--laranja-bx:#fed7aa;
+  --vermelho:#dc2626;--verm-bg:#fff5f5;--verm-bx:#fca5a5;
+  --amarelo:#d97706;--amar-bg:#fffbeb;--amar-bx:#fde68a;
+  --roxo:#7c3aed;--roxo-bg:#f5f3ff;--roxo-bx:#c4b5fd;
+  --cinza:#64748b;--cinza-bg:#f8faff;--cinza-bx:#e2e8f0;
+}
+
+/* ── TOPO ── */
+.topo{background:linear-gradient(135deg,#0f2044 0%,#1e3a5f 60%,#1e40af 100%);color:#fff;padding:36px 20px 28px;text-align:center;position:relative;overflow:hidden}
+.topo::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(59,130,246,.15) 0%,transparent 70%);pointer-events:none}
+.topo .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;display:inline-block;margin-bottom:12px}
+.topo h1{font-size:clamp(20px,4vw,36px);font-weight:900;line-height:1.2;margin-bottom:6px}
+.topo p{opacity:.7;font-size:14px;margin-bottom:20px}
+.prog-bar{background:rgba(255,255,255,.15);border-radius:20px;height:7px;max-width:440px;margin:0 auto 6px;overflow:hidden}
+.prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#38bdf8,#818cf8);transition:width .5s ease}
+.prog-label{font-size:12px;opacity:.6}
+
+/* ── DOTS ── */
+.dots{display:flex;justify-content:center;gap:7px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--cinza-bx);flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.dot{width:28px;height:28px;border-radius:8px;background:var(--cinza-bx);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--cinza);transition:all .2s;border:none}
+.dot:hover{background:var(--azul-bx);color:var(--azul2)}
+.dot.ativo{background:var(--azul2);color:#fff;transform:scale(1.1)}
+.dot.feito{background:var(--verde-bx);color:var(--verde)}
+
+/* ── AULA ── */
+.aula{max-width:780px;margin:0 auto;padding:28px 16px 60px}
+.step{display:none;animation:fadeUp .35s ease}
+.step.visible{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION HEADER ── */
+.sec-header{border-radius:16px;padding:18px 22px;margin-bottom:22px;color:#fff;position:relative;overflow:hidden}
+.sec-header::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(255,255,255,.05);border-radius:50%}
+.sec-num{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.sec-title{font-size:clamp(16px,3vw,22px);font-weight:900;line-height:1.25}
+
+/* ── PROF BOX ── */
+.prof{display:flex;gap:12px;align-items:flex-start;background:var(--azul-bg);border:1.5px solid var(--azul-bx);border-radius:14px;padding:16px;margin-bottom:14px}
+.prof-ico{font-size:28px;flex-shrink:0;margin-top:2px}
+.prof-txt{font-size:14px;line-height:1.7;color:#1e40af}
+.prof-txt strong{color:#1d4ed8}
+
+/* ── ANALOGIA ── */
+.analogy{display:flex;gap:12px;align-items:flex-start;background:var(--amar-bg);border:1.5px solid var(--amar-bx);border-radius:14px;padding:14px;margin-bottom:14px}
+.analogy-txt{font-size:13.5px;color:#78350f;line-height:1.65}
+.analogy-txt strong{color:#92400e}
+
+/* ── DESTAQUE ── */
+.destaque{background:var(--azul-bg);border:2px solid var(--azul-bx);border-radius:14px;padding:16px;margin-bottom:14px}
+.destaque .dtit{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--azul2);margin-bottom:8px}
+.destaque p,.destaque li{font-size:13.5px;color:#1e293b;line-height:1.65}
+
+/* ── ALERTA ── */
+.alerta{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px;margin-bottom:14px;border:2px solid}
+.alerta-txt{font-size:13.5px;line-height:1.65}
+.alerta-txt h5{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+.al-laranja{background:var(--laranja-bg);border-color:var(--laranja-bx)}.al-laranja .alerta-txt{color:#7c2d12}
+.al-verde{background:var(--verde-bg);border-color:var(--verde-bx)}.al-verde .alerta-txt{color:#14532d}
+.al-roxo{background:var(--roxo-bg);border-color:var(--roxo-bx)}.al-roxo .alerta-txt{color:#4c1d95}
+.al-verm{background:var(--verm-bg);border-color:var(--verm-bx)}.al-verm .alerta-txt{color:#7f1d1d}
+
+/* ── TABELA ── */
+.tabela{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px}
+.tabela th{background:var(--azul);color:#fff;padding:9px 12px;text-align:left;font-size:12px}
+.tabela th:first-child{border-radius:8px 0 0 0}.tabela th:last-child{border-radius:0 8px 0 0}
+.tabela td{padding:9px 12px;border-bottom:1px solid var(--cinza-bx);vertical-align:top;line-height:1.5}
+.tabela tr:nth-child(even) td{background:var(--azul-bg)}
+.tabela tr:last-child td{border-bottom:none}
+
+/* ── VERSUS ── */
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:520px){.versus{grid-template-columns:1fr}}
+.vs-card{border-radius:14px;padding:18px;border:2.5px solid}
+.vs-ebb{border-color:var(--verm-bx);background:var(--verm-bg)}
+.vs-flow{border-color:var(--verde-bx);background:var(--verde-bg)}
+.vs-title{font-weight:900;font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.vs-ebb .vs-title{color:var(--vermelho)}.vs-flow .vs-title{color:var(--verde)}
+.vs-item{font-size:13px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.07);display:flex;gap:8px;line-height:1.4}
+.vs-item:last-child{border-bottom:none}
+
+/* ── HORM CARDS ── */
+.horm-list{display:grid;gap:10px;margin-bottom:14px}
+.horm-card{background:var(--cinza-bg);border:1.5px solid var(--cinza-bx);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:start}
+.horm-badge{border-radius:8px;padding:4px 0;font-size:13px;font-weight:900;text-align:center;line-height:1}
+.horm-up{background:#fee2e2;color:#dc2626}.horm-down{background:#dcfce7;color:#15803d}.horm-neutral{background:#fef3c7;color:#92400e}
+.horm-name{font-weight:800;font-size:14px;margin-bottom:3px}
+.horm-desc{font-size:12.5px;color:var(--cinza);line-height:1.5}
+
+/* ── CITOCINAS ── */
+.cito-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.cito-card{background:var(--roxo-bg);border:2px solid var(--roxo-bx);border-radius:14px;padding:16px;text-align:center}
+.cito-nome{font-family:'Fira Mono',monospace;font-size:20px;font-weight:500;color:var(--roxo);margin-bottom:4px}
+.cito-apelido{font-size:10px;color:#818cf8;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.cito-ef{font-size:12px;text-align:left;list-style:disc;padding-left:14px;color:#374151}
+.cito-ef li{padding:2px 0}
+.cito-anti{background:var(--verde-bg);border-color:var(--verde-bx)}
+.cito-anti .cito-nome{color:var(--verde)}.cito-anti .cito-apelido{color:#4ade80}
+
+/* ── SIRS GRID ── */
+.sirs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.sirs-card{background:#fff;border:2.5px solid var(--verm-bx);border-radius:12px;padding:14px;text-align:center}
+.sirs-ico{font-size:26px;margin-bottom:6px}
+.sirs-nome{font-weight:800;font-size:12px;color:var(--vermelho);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.sirs-val{font-size:12px;color:var(--cinza)}
+
+/* ── FASES FLOW ── */
+.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:480px){.flow-grid{grid-template-columns:1fr}}
+.flow-card{border-radius:14px;padding:16px;border:2px solid}
+.flow-cat{background:var(--laranja-bg);border-color:var(--laranja-bx)}
+.flow-ana{background:var(--verde-bg);border-color:var(--verde-bx)}
+.flow-title{font-weight:900;font-size:13px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+.flow-cat .flow-title{color:var(--laranja)}.flow-ana .flow-title{color:var(--verde)}
+.flow-item{font-size:13px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.flow-item:last-child{border-bottom:none}
+
+/* ── META BOXES ── */
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.meta-box{border-radius:14px;padding:16px;border:2px solid}
+.meta-box h4{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.meta-box ul{list-style:none;font-size:12.5px}
+.meta-box ul li{padding:4px 0;border-bottom:1px solid rgba(0,0,0,.05);color:#374151}
+.meta-box ul li:last-child{border-bottom:none}
+.meta-box ul li strong{color:#0f172a}
+.meta-gluc{background:var(--amar-bg);border-color:var(--amar-bx)}
+.meta-prot{background:var(--verm-bg);border-color:var(--verm-bx)}
+.meta-lip{background:var(--roxo-bg);border-color:var(--roxo-bx)}
+
+/* ── ERAS ── */
+.eras-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--cinza-bx)}
+.eras-item:last-child{border-bottom:none}
+.eras-num{width:30px;height:30px;border-radius:8px;background:var(--azul-bg);color:var(--azul2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;border:1px solid var(--azul-bx)}
+.eras-txt strong{display:block;font-size:13px;margin-bottom:2px}
+.eras-txt span{font-size:12px;color:var(--cinza)}
+
+/* ── CASCADA ── */
+.cascada{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:14px;justify-content:center}
+.cas-node{background:#fff;border:1.5px solid var(--cinza-bx);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:700;text-align:center;white-space:nowrap}
+.cas-node.hl{border-color:var(--azul-bx);color:var(--azul2);background:var(--azul-bg)}
+.cas-node.hl2{border-color:var(--verde-bx);color:var(--verde);background:var(--verde-bg)}
+.cas-node.hl3{border-color:var(--verm-bx);color:var(--vermelho);background:var(--verm-bg)}
+.cas-arrow{color:var(--cinza);font-size:16px;font-weight:700}
+
+/* ── QUIZ ── */
+.quiz{background:#fff;border:2px solid var(--azul-bx);border-radius:16px;padding:20px;margin-top:20px}
+.quiz-header{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--azul2);margin-bottom:10px}
+.quiz-q{font-weight:800;font-size:15px;color:#0f172a;margin-bottom:14px;line-height:1.5}
+.quiz-ops{display:grid;gap:8px}
+.quiz-op{background:var(--cinza-bg);border:2px solid var(--cinza-bx);border-radius:10px;padding:11px 14px;cursor:pointer;font-size:13.5px;display:flex;align-items:flex-start;gap:10px;transition:all .15s;line-height:1.45;text-align:left;width:100%;font-family:'Nunito',sans-serif}
+.quiz-op:hover:not(:disabled){border-color:var(--azul-bx);background:var(--azul-bg)}
+.quiz-op.certa{background:var(--verde-bg);border-color:var(--verde-bx);color:var(--verde);font-weight:700}
+.quiz-op.errada{background:var(--verm-bg);border-color:var(--verm-bx);color:var(--vermelho)}
+.quiz-op:disabled{cursor:default}
+.op-letra{width:26px;height:26px;border-radius:7px;background:var(--cinza-bx);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;color:#475569}
+.quiz-fb{display:none;margin-top:14px;padding:14px;background:var(--azul-bg);border-radius:10px;font-size:13.5px;color:#1e40af;border:1px solid var(--azul-bx);line-height:1.6}
+.quiz-fb strong{color:var(--azul2)}
+
+/* ── MNEMÔNICO ── */
+.mnem{background:var(--amar-bg);border:2px solid var(--amar-bx);border-radius:14px;padding:16px;margin-bottom:14px}
+.mnem-title{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--amarelo);margin-bottom:10px}
+.mnem-tags{display:flex;flex-wrap:wrap;gap:8px}
+.mnem-tag{background:rgba(217,119,6,.12);border:1.5px solid var(--amar-bx);border-radius:8px;padding:6px 14px;font-size:14px}
+.mnem-tag strong{color:var(--amarelo);font-size:22px;display:block;line-height:1}
+
+/* ── NAV BTNS ── */
+.nav-btns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{padding:12px 24px;border-radius:12px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;transition:all .2s;display:flex;align-items:center;gap:8px}
+.btn-prox{background:var(--azul2);color:#fff}.btn-prox:hover{background:#1d4ed8;transform:translateY(-1px)}
+.btn-ant{background:var(--cinza-bg);color:#475569;border:2px solid var(--cinza-bx)}.btn-ant:hover{background:var(--cinza-bx)}
+.btn-reiniciar{background:var(--verde-bg);color:var(--verde);border:2px solid var(--verde-bx)}.btn-reiniciar:hover{background:var(--verde-bx)}
+
+/* ── RESUMÃO ── */
+.resumao{background:linear-gradient(135deg,#0f2044,#1e3a5f);color:#fff;border-radius:20px;overflow:hidden;margin-bottom:20px}
+.resumao-header{background:rgba(0,0,0,.3);padding:18px 22px;font-size:14px;font-weight:900;letter-spacing:.5px}
+.resumao-items{padding:4px 0}
+.resumao-item{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);align-items:start}
+.resumao-item:last-child{border-bottom:none}
+.resumao-item:nth-child(even){background:rgba(255,255,255,.03)}
+.resumao-num{width:32px;height:32px;border-radius:8px;background:rgba(59,130,246,.25);border:1px solid rgba(59,130,246,.4);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#7dd3fc;flex-shrink:0}
+.resumao-c h4{font-size:13px;font-weight:800;color:#fff;margin-bottom:4px}
+.resumao-c p{font-size:12.5px;color:#93c5fd;line-height:1.55}
+
+/* ── CAPA ── */
+.capa{background:linear-gradient(135deg,#0f2044,#1e3a5f,#1e40af);color:#fff;border-radius:20px;padding:36px 28px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden}
+.capa::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(255,255,255,.04);border-radius:50%}
+.capa-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;display:inline-block;margin-bottom:14px}
+.capa h2{font-size:clamp(18px,3.5vw,28px);font-weight:900;margin-bottom:8px}
+.capa p{opacity:.7;font-size:14px}
+.capa-stats{display:flex;justify-content:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+.capa-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 18px;font-size:13px;opacity:.9}
+.capa-stat strong{display:block;font-size:22px;color:#7dd3fc}
+
+/* ── SUMARIO ── */
+.sumario{background:#fff;border:1.5px solid var(--cinza-bx);border-radius:16px;overflow:hidden;margin-bottom:22px}
+.sumario-header{background:var(--azul);color:#fff;padding:12px 18px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.sum-item{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:10px 16px;border-bottom:1px solid var(--cinza-bx);cursor:pointer;transition:background .15s;align-items:center}
+.sum-item:last-child{border-bottom:none}
+.sum-item:hover{background:var(--azul-bg)}
+.sum-n{width:26px;height:26px;border-radius:7px;background:var(--azul-bg);color:var(--azul2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;border:1px solid var(--azul-bx)}
+.sum-txt strong{font-size:13px;color:#0f172a;display:block}
+.sum-txt span{font-size:12px;color:var(--cinza)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:500px){
+  .horm-card{grid-template-columns:1fr}
+  .versus{grid-template-columns:1fr}
+  .cascada{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPO -->
+<div class="topo">
+  <div class="badge">Cap. 6 — Cirugía</div>
+  <h1>Respuesta Metabólica al<br>Traumatismo Quirúrgico</h1>
+  <p>Aula didática completa • 10 seções • Professor explicando do zero</p>
+  <div class="prog-bar"><div class="prog-fill" id="prog" style="width:5%"></div></div>
+  <div class="prog-label" id="prog-label">Introdução</div>
+</div>
+
+<!-- DOTS NAV -->
+<div class="dots" id="dots-nav"></div>
+
+<!-- CONTEÚDO -->
+<div class="aula">
+
+<!-- ════ SEÇÃO 0 — CAPA ════ -->
+<div class="step visible" id="step-0">
+  <div class="capa">
+    <div class="capa-badge">Medicina — Cirurgia</div>
+    <h2>Respuesta Metabólica al<br>Traumatismo Quirúrgico</h2>
+    <p>Aula completa passo a passo • Do zero ao entendimento</p>
+    <div class="capa-stats">
+      <div class="capa-stat"><strong>10</strong>Seções</div>
+      <div class="capa-stat"><strong>10</strong>Quiz</div>
+      <div class="capa-stat"><strong>8+</strong>Hormônios</div>
+      <div class="capa-stat"><strong>1</strong>Resumão Final</div>
+    </div>
+  </div>
+  <div class="sumario">
+    <div class="sumario-header">📚 SUMÁRIO — Clique para navegar</div>
+    <div class="sum-item" onclick="irPara(1)"><div class="sum-n">01</div><div class="sum-txt"><strong>Introdução</strong><span>O que é e por que acontece</span></div></div>
+    <div class="sum-item" onclick="irPara(2)"><div class="sum-n">02</div><div class="sum-txt"><strong>Estímulos Locais</strong><span>O que o trauma faz no local da lesão</span></div></div>
+    <div class="sum-item" onclick="irPara(3)"><div class="sum-n">03</div><div class="sum-txt"><strong>Estímulos Sistêmicos</strong><span>O que chega na circulação geral</span></div></div>
+    <div class="sum-item" onclick="irPara(4)"><div class="sum-n">04</div><div class="sum-txt"><strong>Vias Aferentes</strong><span>Como o sinal chega ao cérebro</span></div></div>
+    <div class="sum-item" onclick="irPara(5)"><div class="sum-n">05</div><div class="sum-txt"><strong>Resposta Neuroendócrina</strong><span>Hormônios e cascata</span></div></div>
+    <div class="sum-item" onclick="irPara(6)"><div class="sum-n">06</div><div class="sum-txt"><strong>Fases da Resposta</strong><span>Ebb, Flow catabólica e anabólica</span></div></div>
+    <div class="sum-item" onclick="irPara(7)"><div class="sum-n">07</div><div class="sum-txt"><strong>Substrato Metabólico</strong><span>Glicose, proteína e gordura</span></div></div>
+    <div class="sum-item" onclick="irPara(8)"><div class="sum-n">08</div><div class="sum-txt"><strong>Convalescença</strong><span>Recuperação e anabolismo</span></div></div>
+    <div class="sum-item" onclick="irPara(9)"><div class="sum-n">09</div><div class="sum-txt"><strong>SIRS</strong><span>Inflamação sistêmica e citocinas</span></div></div>
+    <div class="sum-item" onclick="irPara(10)"><div class="sum-n">10</div><div class="sum-txt"><strong>Conclusões + Resumão Final</strong><span>Tudo para a prova</span></div></div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-prox" onclick="prox()">Começar a Aula →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 1 — INTRODUÇÃO ════ -->
+<div class="step" id="step-1">
+  <div class="sec-header" style="background:linear-gradient(135deg,#1e3a5f,#2563eb)">
+    <div class="sec-num">Seção 01 de 10</div>
+    <div class="sec-title">Introdução — O que acontece quando você opera?</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">Imagina que você está fazendo uma cirurgia. Você corta, retira, sutura... Para o corpo do paciente, isso é uma <strong>agressão, um trauma</strong>. E o corpo vai reagir! Ele entra em "modo sobrevivência" com uma série de reações coordenadas. Isso é a <strong>Resposta Metabólica ao Trauma Cirúrgico</strong> — o tema de todo esse capítulo.</div></div>
+  <div class="analogy"><span style="font-size:22px;flex-shrink:0">🌍</span><div class="analogy-txt"><strong>Analogia do País em Guerra:</strong> Pensa no corpo como um país. Quando sofre um ataque (trauma), o país ativa o exército (sistema nervoso), chama os generais (hormônios), e começa a queimar os estoques de combustível (músculos e gordura) para ter energia para a "guerra". Cada reação faz sentido com essa imagem!</div></div>
+  <div class="destaque">
+    <div class="dtit">📌 A Ideia Central do Capítulo</div>
+    <p>O trauma cirúrgico ativa <strong>3 sistemas em cascata:</strong></p>
+    <div class="cascada" style="margin-top:12px">
+      <div class="cas-node hl">🔪 Trauma/Cirurgia</div><div class="cas-arrow">→</div>
+      <div class="cas-node">Sistema Nervoso</div><div class="cas-arrow">+</div>
+      <div class="cas-node">Hormônios</div><div class="cas-arrow">+</div>
+      <div class="cas-node">Imunidade</div><div class="cas-arrow">→</div>
+      <div class="cas-node hl2">Sobrevivência</div>
+    </div>
+    <p style="margin-top:8px">O <strong>objetivo</strong>: mobilizar energia, manter a pressão e reparar o dano.</p>
+  </div>
+  <div class="alerta al-laranja"><span style="font-size:22px;flex-shrink:0">⚠️</span><div class="alerta-txt"><h5>Por que isso importa clinicamente?</h5>Entender a resposta metabólica explica: a hiperglicemia pós-op, a oligúria das primeiras 24h, a febre dos primeiros 2–3 dias, a perda de músculo, e quando intervir vs. esperar. Cada conduta tem uma base fisiopatológica clara!</div></div>
+  <div class="quiz">
+    <div class="quiz-header">🧪 Quiz da Seção 01</div>
+    <div class="quiz-q">O que é a resposta metabólica ao trauma cirúrgico?</div>
+    <div class="quiz-ops">
+      <button class="quiz-op" onclick="resp(this,'e','fb1')"><div class="op-letra">A</div>Uma complicação patológica que sempre deve ser evitada</button>
+      <button class="quiz-op" onclick="resp(this,'c','fb1')"><div class="op-letra">B</div>Uma série de reações FISIOLÓGICAS coordenadas (nervoso + hormonal + imune) para sobreviver ao trauma</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb1')"><div class="op-letra">C</div>Apenas a resposta hormonal do córtex suprarrenal ao stress</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb1')"><div class="op-letra">D</div>Só ocorre em cirurgias de grande porte com sangramento</button>
+    </div>
+    <div class="quiz-fb" id="fb1">✅ <strong>Correto!</strong> A resposta metabólica é uma reação FISIOLÓGICA e coordenada, ativando sistema nervoso, hormônios e imunidade. Acontece em qualquer cirurgia, de pequeno a grande porte. Não é patológica por natureza — é adaptativa!</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ant" onclick="ant()">← Anterior</button><button class="btn btn-prox" onclick="prox()">Próxima Seção →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 2 — ESTÍMULOS LOCAIS ════ -->
+<div class="step" id="step-2">
+  <div class="sec-header" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">
+    <div class="sec-num">Seção 02 de 10</div>
+    <div class="sec-title">Estímulos Locais — O que o trauma faz no local da lesão</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">Quando o bisturi corta o tecido, acontecem coisas <strong>bem no local da incisão</strong>. Esses eventos locais são o "ponto de partida" que vai desencadear toda a cascata sistêmica. É aqui que começa tudo!</div></div>
+  <div class="analogy"><span style="font-size:22px;flex-shrink:0">🚨</span><div class="analogy-txt"><strong>Analogia da Sirene:</strong> Pensa na incisão como uma "sirene de alarme" acionada. O barulho começa no ponto exato do corte (resposta local), e vai se espalhando — primeiro os vizinhos (tecidos ao redor), depois toda a cidade fica sabendo (resposta sistêmica).</div></div>
+  <div class="destaque">
+    <div class="dtit">🔬 DAMPs — O Sinal de Perigo Interno</div>
+    <p><strong>DAMPs</strong> (Damage-Associated Molecular Patterns) são moléculas liberadas pelas células danificadas: DNA, proteínas de choque térmico, ATP extracelular. Eles ativam o sistema imune inato pelo mesmo mecanismo que bactérias. Por isso a cirurgia gera inflamação mesmo <em>sem infecção!</em></p>
+  </div>
+  <table class="tabela">
+    <tr><th>Estímulo Local</th><th>Mecanismo</th><th>Resultado</th></tr>
+    <tr><td><strong>Lesão tecidual</strong></td><td>Ruptura de células e membranas</td><td>Liberação de DAMPs → ativação imune inata</td></tr>
+    <tr><td><strong>Hipóxia local</strong></td><td>Vasoespasmo + sangramento</td><td>Anaerobiose → acúmulo de lactato</td></tr>
+    <tr><td><strong>Nociceptores</strong></td><td>Ativados por mecânico, térmico e químico</td><td>Sinal de dor → nervos aferentes → cérebro</td></tr>
+    <tr><td><strong>Mediadores químicos</strong></td><td>Prostaglandinas, histamina, bradicinina</td><td>Vasodilatação + edema local (sinais de Celsus)</td></tr>
+    <tr><td><strong>Complemento</strong></td><td>Via alternativa ativada</td><td>C3a, C5a → recrutamento de neutrófilos</td></tr>
+    <tr><td><strong>Coagulação</strong></td><td>Fator tecidual ativa via extrínseca</td><td>Hemostase + fibrina → cicatrização</td></tr>
+    <tr><td><strong>Macrófagos locais</strong></td><td>Reconhecem DAMPs via receptores TLR</td><td>Liberam TNF-α, IL-1, IL-6 localmente</td></tr>
+  </table>
+  <div class="alerta al-laranja"><span style="font-size:22px;flex-shrink:0">🔥</span><div class="alerta-txt"><h5>Os 4 Sinais de Celsus — Inflamação Local</h5><strong>Rubor</strong> (vasodilatação) • <strong>Calor</strong> (↑ metabolismo local) • <strong>Tumor</strong> (edema) • <strong>Dor</strong> (nociceptores ativados). Isso que você vê na incisão é a resposta local!</div></div>
+  <div class="quiz">
+    <div class="quiz-header">🧪 Quiz da Seção 02</div>
+    <div class="quiz-q">Por que a cirurgia gera resposta inflamatória mesmo SEM infecção bacteriana?</div>
+    <div class="quiz-ops">
+      <button class="quiz-op" onclick="resp(this,'e','fb2')"><div class="op-letra">A</div>Porque a anestesia causa inflamação diretamente nos tecidos</button>
+      <button class="quiz-op" onclick="resp(this,'c','fb2')"><div class="op-letra">B</div>Porque os DAMPs liberados pelas células lesadas ativam os receptores TLR dos macrófagos — inflamação estéril</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb2')"><div class="op-letra">C</div>Porque a assepsia nunca é perfeita e sempre há contaminação</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb2')"><div class="op-letra">D</div>Não há inflamação sem infecção — os cirurgiões não causam inflamação</button>
+    </div>
+    <div class="quiz-fb" id="fb2">✅ <strong>Perfeito!</strong> Os DAMPs (moléculas de perigo das células danificadas) ativam os receptores TLR dos macrófagos pelo mesmo mecanismo que as bactérias. Isso gera <em>inflamação estéril</em> — sem infecção, mas com resposta imune completa!</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ant" onclick="ant()">← Anterior</button><button class="btn btn-prox" onclick="prox()">Próxima Seção →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 3 — ESTÍMULOS SISTÊMICOS ════ -->
+<div class="step" id="step-3">
+  <div class="sec-header" style="background:linear-gradient(135deg,#0f766e,#0d9488)">
+    <div class="sec-num">Seção 03 de 10</div>
+    <div class="sec-title">Estímulos Sistêmicos — O que chega na circulação geral</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">Além do que acontece no local, o trauma lança vários "mensageiros" na circulação sanguínea. Esses estímulos <strong>sistêmicos</strong> chegam a órgãos distantes e amplificam a resposta. É como o alarme local virando um <strong>alerta nacional</strong>!</div></div>
+  <div class="analogy"><span style="font-size:22px;flex-shrink:0">📡</span><div class="analogy-txt"><strong>Analogia da Transmissão ao Vivo:</strong> A lesão local é a notícia. Os estímulos sistêmicos são a transmissão ao vivo para todo o país. O fígado, os rins, a medula óssea, o cérebro — todos "assistem" e reagem ao mesmo tempo.</div></div>
+  <table class="tabela">
+    <tr><th>Estímulo Sistêmico</th><th>Origem</th><th>Efeito no Organismo</th></tr>
+    <tr><td><strong>Hipovolemia</strong></td><td>Perda de sangue + 3º espaço</td><td>Ativa SRAA + ADH → oligúria + vasoconstricção</td></tr>
+    <tr><td><strong>Hipóxia tecidual</strong></td><td>Má perfusão generalizada</td><td>Acidose metabólica, lactato elevado</td></tr>
+    <tr><td><strong>Hipotensão</strong></td><td>Débito cardíaco reduzido</td><td>Barorreceptores → SNS ativado</td></tr>
+    <tr><td><strong>Dor (nociceptivo)</strong></td><td>Nervos aferentes → hipotálamo</td><td>Ativa eixo HHS e sistema simpático</td></tr>
+    <tr><td><strong>Citocinas circulantes</strong></td><td>IL-1, IL-6, TNF-α do local</td><td>Febre central, PCR hepática, leucocitose</td></tr>
+    <tr><td><strong>Cortisol elevado</strong></td><td>Suprarrenal (via ACTH)</td><td>Catabolismo, hiperglicemia, imunossupressão</td></tr>
+    <tr><td><strong>Catecolaminas</strong></td><td>Medula suprarrenal + SNS</td><td>Taquicardia, vasoconstricção, gluconeogênese</td></tr>
+    <tr><td><strong>Hipotermia</strong></td><td>Perda de calor no centro cirúrgico</td><td>Coagulopatia, arritmias, má perfusão</td></tr>
+  </table>
+  <div class="destaque">
+    <div class="dtit">🏭 Resposta de Fase Aguda — O Fígado muda de função</div>
+    <p>O fígado recebe IL-6 e muda radicalmente sua síntese proteica:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <div style="background:#fff5f5;border:1.5px solid var(--verm-bx);border-radius:10px;padding:12px;font-size:13px"><strong style="color:var(--vermelho);display:block;margin-bottom:6px">⬆️ Reactantes POSITIVOS (sobem)</strong>PCR • Fibrinogênio • Ferritina • Haptoglobina • Complemento</div>
+      <div style="background:var(--verde-bg);border:1.5px solid var(--verde-bx);border-radius:10px;padding:12px;font-size:13px"><strong style="color:var(--verde);display:block;margin-bottom:6px">⬇️ Reactantes NEGATIVOS (caem)</strong>Albumina • Transferrina • Pré-albumina</div>
+    </div>
+    <p style="margin-top:10px;font-size:13px">⚠️ <strong>Albumina baixa pós-op NÃO é só desnutrição</strong> — é sinal de inflamação sistêmica!</p>
+  </div>
+  <div class="quiz">
+    <div class="quiz-header">🧪 Quiz da Seção 03</div>
+    <div class="quiz-q">Por que a albumina sérica cai no pós-operatório imediato?</div>
+    <div class="quiz-ops">
+      <button class="quiz-op" onclick="resp(this,'e','fb3')"><div class="op-letra">A</div>Exclusivamente por desnutrição — o paciente não comeu</button>
+      <button class="quiz-op" onclick="resp(this,'c','fb3')"><div class="op-letra">B</div>O fígado redireciona síntese para PCR/fibrinogênio (reactante negativo) + redistribuição para 3º espaço + perdas</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb3')"><div class="op-letra">C</div>O rim filtra e elimina a albumina durante o trauma</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb3')"><div class="op-letra">D</div>A anestesia geral inibe a síntese hepática de albumina diretamente</button>
+    </div>
+    <div class="quiz-fb" id="fb3">✅ <strong>Exato!</strong> A queda de albumina pós-op é multifatorial: o fígado prioriza proteínas de fase aguda (PCR, fibrinogênio), há redistribuição para o 3º espaço (edema), e perdas cirúrgicas. Não é só desnutrição — é principalmente inflamação sistêmica!</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ant" onclick="ant()">← Anterior</button><button class="btn btn-prox" onclick="prox()">Próxima Seção →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 4 — VIAS AFERENTES ════ -->
+<div class="step" id="step-4">
+  <div class="sec-header" style="background:linear-gradient(135deg,#b45309,#d97706)">
+    <div class="sec-num">Seção 04 de 10</div>
+    <div class="sec-title">Vias Aferentes — Como o sinal de trauma chega ao cérebro</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">Para o cérebro coordenar a resposta, ele precisa <strong>receber a informação</strong> do trauma. Isso acontece por "vias aferentes" — caminhos que levam a informação da periferia para o sistema nervoso central. São como as "antenas" do corpo que captam o sinal de perigo.</div></div>
+  <div class="analogy"><span style="font-size:22px;flex-shrink:0">📻</span><div class="analogy-txt"><strong>Analogia das Antenas:</strong> O hipotálamo é a central de comando. As vias aferentes são as antenas que captam sinais de diferentes formas: uma antena de rádio (nervo — rápida), uma antena de satélite (citocinas — média), e um fio de retorno (hormônios — retroalimentação).</div></div>
+  <div style="display:grid;gap:12px;margin-bottom:14px">
+    <div style="background:var(--azul-bg);border:2px solid var(--azul-bx);border-radius:14px;padding:16px">
+      <div style="font-weight:900;color:var(--azul2);font-size:14px;margin-bottom:8px">🔌 VIA 1 — Neural (Nervosa)</div>
+      <p style="font-size:13.5px;color:#1e293b;line-height:1.6">Nociceptores ativados pelo trauma enviam impulsos elétricos pelos nervos periféricos → medula espinhal → hipotálamo. É a mais <strong>RÁPIDA</strong> (segundos). Acontece mesmo sob anestesia geral — o sinal ainda chega ao hipotálamo!</p>
+    </div>
+    <div style="background:var(--roxo-bg);border:2px solid var(--roxo-bx);border-radius:14px;padding:16px">
+      <div style="font-weight:900;color:var(--roxo);font-size:14px;margin-bottom:8px">🧫 VIA 2 — Humoral (Citocinas)</div>
+      <p style="font-size:13.5px;color:#1e293b;line-height:1.6">Citocinas (IL-1, IL-6, TNF-α) liberadas localmente entram na circulação → chegam ao hipotálamo pelos órgãos circunventriculares (onde a barreira hematoencefálica é mais permeável). <strong>Mais lenta</strong> (minutos a horas). Explica febre e alterações centrais tardias.</p>
+    </div>
+    <div style="background:var(--verde-bg);border:2px solid var(--verde-bx);border-radius:14px;padding:16px">
+      <div style="font-weight:900;color:var(--verde);font-size:14px;margin-bottom:8px">🔄 VIA 3 — Endócrina (Retroalimentação)</div>
+      <p style="font-size:13.5px;color:#1e293b;line-height:1.6">Cortisol, adrenalina e outros hormônios liberados sistemicamente retroalimentam o hipotálamo. Hipovolemia ativa barorreceptores → ADH; hipóxia ativa quimiorreceptores → SNS. <strong>Sustenta a resposta</strong> ao longo do tempo.</p>
+    </div>
+  </div>
+  <div class="alerta al-verm"><span style="font-size:22px;flex-shrink:0">⚡</span><div class="alerta-txt"><h5>Ponto de Prova — Anestesia Geral vs Epidural</h5>A anestesia geral bloqueia a CONSCIÊNCIA da dor, mas NÃO bloqueia completamente as vias aferentes neurais. A anestesia <strong>EPIDURAL</strong> é superior porque interrompe os nervos aferentes ANTES de chegarem ao hipotálamo → menor liberação de cortisol e catecolaminas → menor resposta metabólica!</div></div>
+  <div class="quiz">
+    <div class="quiz-header">🧪 Quiz da Seção 04</div>
+    <div class="quiz-q">Por que a anestesia epidural atenua MAIS a resposta metabólica ao trauma que a anestesia geral?</div>
+    <div class="quiz-ops">
+      <button class="quiz-op" onclick="resp(this,'e','fb4')"><div class="op-letra">A</div>A epidural usa doses maiores de anestésico local, bloqueando mais receptores</button>
+      <button class="quiz-op" onclick="resp(this,'c','fb4')"><div class="op-letra">B</div>A epidural bloqueia os nervos aferentes antes de chegarem ao hipotálamo → sem sinal nociceptivo → menos cortisol e catecolaminas</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb4')"><div class="op-letra">C</div>A anestesia geral estimula o cortisol diretamente como efeito colateral</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb4')"><div class="op-letra">D</div>A epidural age no hipotálamo inibindo diretamente o eixo HHS</button>
+    </div>
+    <div class="quiz-fb" id="fb4">✅ <strong>Excelente!</strong> A epidural bloqueia os nervos aferentes da região operada — sem o sinal nociceptivo, o hipotálamo não ativa o eixo HHS nem o simpático. Resultado: menos cortisol, menos adrenalina, menor catabolismo e menor resposta metabólica geral!</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ant" onclick="ant()">← Anterior</button><button class="btn btn-prox" onclick="prox()">Próxima Seção →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 5 — RESPOSTA NEUROENDÓCRINA ════ -->
+<div class="step" id="step-5">
+  <div class="sec-header" style="background:linear-gradient(135deg,#dc2626,#ef4444)">
+    <div class="sec-num">Seção 05 de 10</div>
+    <div class="sec-title">Resposta Neuroendócrina — Os Hormônios em Ação</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">O hipotálamo recebeu o sinal. Agora ele coordena a resposta hormonal ativando dois eixos ao mesmo tempo: o <strong>Eixo HHS</strong> (hipotálamo-hipófise-suprarrenal → cortisol) e o <strong>Sistema Simpático</strong> (→ adrenalina). Vamos ver cada hormônio e o que ele faz. Não precisa decorar — entende a lógica!</div></div>
+  <div class="mnem">
+    <div class="mnem-title">🧠 Mnemônico "CAGA" — Hormônios que SEMPRE sobem no trauma</div>
+    <div class="mnem-tags">
+      <div class="mnem-tag"><strong>C</strong>ortisol</div>
+      <div class="mnem-tag"><strong>A</strong>drenalina</div>
+      <div class="mnem-tag"><strong>G</strong>lucagon</div>
+      <div class="mnem-tag"><strong>A</strong>DH</div>
+    </div>
+    <p style="margin-top:10px;font-size:13px;color:#78350f">Todos promovem catabolismo e mobilização de energia. São os "generais da guerra metabólica"!</p>
+  </div>
+  <div class="horm-list">
+    <div class="horm-card"><div><div class="horm-badge horm-up">↑↑</div></div><div><div class="horm-name">🔴 Cortisol</div><div class="horm-desc">O PRINCIPAL hormônio do estresse. Ativado por ACTH (via CRH hipotalâmico). Aumenta gluconeogênese, promove proteólise muscular, inibe ação periférica da insulina. Efeito anti-inflamatório. É o mais importante de todos!</div></div></div>
+    <div class="horm-card"><div><div class="horm-badge horm-up">↑↑</div></div><div><div class="horm-name">⚡ Adrenalina (Epinefrina)</div><div class="horm-desc">Liberada pela medula da suprarrenal via SNS. Ação rápida: glicogenólise hepática e muscular, gluconeogênese, taquicardia, vasoconstricção periférica. Trabalha junto com cortisol para elevar a glicemia rapidamente.</div></div></div>
+    <div class="horm-card"><div><div class="horm-badge horm-up">↑↑</div></div><div><div class="horm-name">💛 Glucagon</div><div class="horm-desc">Produzido pelas células alfa do pâncreas. Estimula fortemente gluconeogênese e glicogenólise hepática. O "trio contrainsular": Cortisol + Adrenalina + Glucagon. O pâncreas também suprime a insulina.</div></div></div>
+    <div class="horm-card"><div><div class="horm-badge horm-up">↑↑</div></div><div><div class="horm-name">💧 ADH (Vasopressina)</div><div class="horm-desc">Liberado pela neuro-hipófise em resposta à dor e hipovolemia. Retém água livre nos rins → oligúria pós-operatória nas primeiras 24h. Também tem efeito vasoconstritor. A oligúria das primeiras 24h é NORMAL!</div></div></div>
+    <div class="horm-card"><div><div class="horm-badge horm-up">↑</div></div><div><div class="horm-name">🧂 Aldosterona</div><div class="horm-desc">Estimulada pelo SRAA (ativado pela hipovolemia). Retém Na⁺ e elimina K⁺ no néfron distal. Junto com ADH é a principal causa da retenção hídrica e oligúria pós-cirúrgica fisiológica.</div></div></div>
+    <div class="horm-card"><div><div class="horm-badge horm-up">↑</div></div><div><div class="horm-name">📈 GH (Hormônio do Crescimento)</div><div class="horm-desc">Paradoxalmente sobe mas perde efeito anabólico — há resistência periférica ao IGF-1 (que cai). Na prática: estimula lipólise e tem efeito diabetogênico. No trauma o GH não consegue promover anabolismo.</div></div></div>
+    <div class="horm-card"><div><div class="horm-badge horm-down">⚠️</div></div><div><div class="horm-name">🟢 Insulina — RESISTÊNCIA PERIFÉRICA</div><div class="horm-desc"><strong>ATENÇÃO: Paradoxo!</strong> A insulina pode estar normal ou até elevada, MAS há resistência periférica causada por cortisol e catecolaminas. A glicose não entra nas células musculares → hiperglicemia de estresse. NÃO é falta de insulina!</div></div></div>
+    <div class="horm-card"><div><div class="horm-badge horm-down">↓</div></div><div><div class="horm-name">🦋 T3/T4 — Síndrome do Eutireóideo Doente</div><div class="horm-desc">T3 livre cai, rT3 (reverso) sobe, TSH pode normalizar. O corpo deliberadamente reduz o metabolismo tireoidiano como adaptação ao estresse catabólico. NÃO é hipotireoidismo primário — NÃO tratar!</div></div></div>
+  </div>
+  <div class="alerta al-verm"><span style="font-size:22px;flex-shrink:0">🚨</span><div class="alerta-txt"><h5>Hiperglicemia de Estresse</h5>Glicemia elevada pós-op (>140 mg/dL) piora infecções, falência orgânica e mortalidade. <strong>Meta na UTI: 140–180 mg/dL.</strong> Usar insulina com cuidado — hipoglicemia iatrogênica é mais perigosa que hiperglicemia moderada!</div></div>
+  <div class="quiz">
+    <div class="quiz-header">🧪 Quiz da Seção 05</div>
+    <div class="quiz-q">Paciente pós-colecistectomia com glicemia de 230 mg/dL, sem diabetes conhecida. Mecanismo principal?</div>
+    <div class="quiz-ops">
+      <button class="quiz-op" onclick="resp(this,'e','fb5')"><div class="op-letra">A</div>O pâncreas parou de produzir insulina por lesão cirúrgica direta</button>
+      <button class="quiz-op" onclick="resp(this,'c','fb5')"><div class="op-letra">B</div>Resistência periférica à insulina (cortisol + catecolaminas) + gluconeogênese aumentada pelo glucagon</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb5')"><div class="op-letra">C</div>O paciente certamente tem diabetes não diagnosticada</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb5')"><div class="op-letra">D</div>A anestesia geral inibe diretamente a captação celular de glicose</button>
+    </div>
+    <div class="quiz-fb" id="fb5">✅ <strong>Correto!</strong> É a "hiperglicemia de estresse": cortisol e catecolaminas causam resistência periférica à insulina (bloqueia GLUT-4) + glucagon estimula gluconeogênese hepática. A insulina pode estar normal — o problema é que ela não funciona direito!</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ant" onclick="ant()">← Anterior</button><button class="btn btn-prox" onclick="prox()">Próxima Seção →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 6 — FASES DA RESPOSTA ════ -->
+<div class="step" id="step-6">
+  <div class="sec-header" style="background:linear-gradient(135deg,#0f172a,#1e3a5f)">
+    <div class="sec-num">Seção 06 de 10</div>
+    <div class="sec-title">Fases da Resposta — EBB e FLOW (Cuthbertson, 1932)</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">Em 1932, Sir David Cuthbertson observou que pacientes traumatizados passavam por <strong>duas fases opostas</strong>. Ele chamou de <strong>EBB</strong> (refluir — como maré baixa) e <strong>FLOW</strong> (fluir — como maré alta). Essa divisão é a base conceitual do capítulo inteiro!</div></div>
+  <div class="analogy"><span style="font-size:22px;flex-shrink:0">🌊</span><div class="analogy-txt"><strong>Analogia da Maré:</strong> A maré BAIXA (Ebb) acontece logo após o trauma: tudo cai — metabolismo, temperatura, pressão. O corpo em "modo pânico". A maré ALTA (Flow) vem depois: o corpo reage com tudo — febre, queima muscular intensa, hipermetabolismo. É o corpo "lutando de volta"!</div></div>
+  <div class="versus">
+    <div class="vs-card vs-ebb">
+      <div class="vs-title">🌊 FASE EBB<br><small style="font-size:11px;font-weight:600">Primeiras 0–24 horas</small></div>
+      <div class="vs-item">⬇️ HIPOmetabolismo (VO₂ cai)</div>
+      <div class="vs-item">🥶 Hipotermia relativa</div>
+      <div class="vs-item">💔 Débito cardíaco reduzido</div>
+      <div class="vs-item">🩸 Má perfusão tecidual</div>
+      <div class="vs-item">🧪 Lactato elevado (anaerobiose)</div>
+      <div class="vs-item">🍬 Glicemia paradoxalmente ALTA</div>
+      <div class="vs-item">🛡️ Imunidade deprimida</div>
+      <div class="vs-item">💧 Oligúria (ADH + Aldosterona)</div>
+    </div>
+    <div class="vs-card vs-flow">
+      <div class="vs-title">🌊 FASE FLOW<br><small style="font-size:11px;font-weight:600">24h → dias/semanas</small></div>
+      <div class="vs-item">🔥 HIPERmetabolismo (VO₂ muito aumentado)</div>
+      <div class="vs-item">🌡️ Febre (hipertermia)</div>
+      <div class="vs-item">💪 Débito cardíaco aumentado</div>
+      <div class="vs-item">💀 Catabolismo INTENSO</div>
+      <div class="vs-item">🍬 Gluconeogênese muito aumentada</div>
+      <div class="vs-item">💪 Proteólise muscular intensa</div>
+      <div class="vs-item">🫙 Lipólise ativa</div>
+      <div class="vs-item">❌ Balanço nitrogenado negativo</div>
+    </div>
+  </div>
+  <div class="destaque">
+    <div class="dtit">📊 Subfases da Fase FLOW</div>
+    <div class="flow-grid">
+      <div class="flow-card flow-cat">
+        <div class="flow-title">⚡ Flow Catabólica (Dias 1–5)</div>
+        <div class="flow-item">Catabolismo predominante</div>
+        <div class="flow-item">Perda de massa muscular intensa</div>
+        <div class="flow-item">Cicatrização ativa</div>
+        <div class="flow-item">Balanço nitrogenado negativo máximo</div>
+        <div class="flow-item">Cortisol ainda muito elevado</div>
+      </div>
+      <div class="flow-card flow-ana">
+        <div class="flow-title">🌱 Flow Anabólica (Semanas–Meses)</div>
+        <div class="flow-item">Recuperação gradual</div>
+        <div class="flow-item">Síntese proteica supera catabolismo</div>
+        <div class="flow-item">IGF-1 sobe, testosterona volta</div>
+        <div class="flow-item">Balanço nitrogenado torna-se positivo</div>
+        <div class="flow-item">Normalização hormonal progressiva</div>
+      </div>
+    </div>
+  </div>
+  <div class="destaque" style="background:var(--amar-bg);border-color:var(--amar-bx)">
+    <div class="dtit" style="color:var(--amarelo)">🔥 Aumento do Gasto Energético por Tipo de Trauma</div>
+    <table class="tabela" style="margin-bottom:0">
+      <tr><th>Situação Clínica</th><th>Aumento do GER basal</th></tr>
+      <tr><td>Cirurgia eletiva simples</td><td><strong>+10 a 15%</strong></td></tr>
+      <tr><td>Cirurgia eletiva de grande porte</td><td><strong>+20 a 30%</strong></td></tr>
+      <tr><td>Trauma severo / Sepse</td><td><strong>+50 a 80%</strong></td></tr>
+      <tr><td>Grande queimado</td><td><strong>+100 a 150%</strong></td></tr>
+    </table>
+  </div>
+  <div class="quiz">
+    <div class="quiz-header">🧪 Quiz da Seção 06</div>
+    <div class="quiz-q">Paciente 3h após cirurgia: temperatura 35.2°C, débito cardíaco reduzido, má perfusão periférica. Em qual fase está e o que isso significa?</div>
+    <div class="quiz-ops">
+      <button class="quiz-op" onclick="resp(this,'e','fb6')"><div class="op-letra">A</div>Fase FLOW Catabólica — catabolismo já começou, tratar com corticóides</button>
+      <button class="quiz-op" onclick="resp(this,'c','fb6')"><div class="op-letra">B</div>Fase EBB — hipometabolismo fisiológico das primeiras horas, é NORMAL e esperado</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb6')"><div class="op-letra">C</div>SIRS — hipotermia é critério diagnóstico, iniciar antibióticos</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb6')"><div class="op-letra">D</div>Falência orgânica múltipla — encaminhar para UTI imediatamente</button>
+    </div>
+    <div class="quiz-fb" id="fb6">✅ <strong>Correto!</strong> Hipotermia + débito cardíaco reduzido + má perfusão nas primeiras horas = Fase EBB clássica. É FISIOLÓGICO! Não entrar em pânico. O corpo está em "modo conservação". Só vira preocupação se persistir além das 24h ou se houver outros sinais de instabilidade real.</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ant" onclick="ant()">← Anterior</button><button class="btn btn-prox" onclick="prox()">Próxima Seção →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 7 — SUBSTRATO METABÓLICO ════ -->
+<div class="step" id="step-7">
+  <div class="sec-header" style="background:linear-gradient(135deg,#92400e,#d97706)">
+    <div class="sec-num">Seção 07 de 10</div>
+    <div class="sec-title">Substrato Metabólico — O que o corpo "queima" no trauma</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">O hipermetabolismo da Fase Flow precisa de energia. De onde vem? O corpo tem 3 estoques: <strong>carboidratos</strong> (glicogênio), <strong>proteínas</strong> (músculo) e <strong>gordura</strong> (tecido adiposo). No trauma, o corpo quebra os TRÊS ao mesmo tempo, cada um com um papel específico!</div></div>
+  <div class="analogy"><span style="font-size:22px;flex-shrink:0">⛽</span><div class="analogy-txt"><strong>Analogia do Combustível em Guerra:</strong> O exército (corpo) usa todos os estoques disponíveis. O açúcar (glicogênio) é a gasolina rápida que acaba logo. O músculo (proteína) é os móveis que você queima quando acaba a madeira. A gordura é o estoque principal para a guerra longa.</div></div>
+  <div class="meta-grid">
+    <div class="meta-box meta-gluc">
+      <h4><span style="font-size:18px">🍬</span><span style="color:var(--amarelo)">Carboidratos</span></h4>
+      <ul>
+        <li><strong>Glicogenólise</strong> hepática e muscular</li>
+        <li><strong>Gluconeogênese</strong> muito aumentada</li>
+        <li>Substrato: alanina, lactato, glicerol</li>
+        <li>Resistência à insulina periférica</li>
+        <li>Ciclo de Cori ativo</li>
+        <li>Glicose para imunidade e cicatrização</li>
+      </ul>
+    </div>
+    <div class="meta-box meta-prot">
+      <h4><span style="font-size:18px">💪</span><span style="color:var(--vermelho)">Proteínas</span></h4>
+      <ul>
+        <li><strong>Proteólise muscular</strong> intensa</li>
+        <li>Balanço N⁻ negativo</li>
+        <li><strong>Alanina →</strong> gluconeogênese</li>
+        <li><strong>Glutamina →</strong> intestino + imunidade</li>
+        <li>PCR, fibrinogênio sobem</li>
+        <li>Albumina, transferrina caem</li>
+      </ul>
+    </div>
+    <div class="meta-box meta-lip">
+      <h4><span style="font-size:18px">🫙</span><span style="color:var(--roxo)">Gorduras</span></h4>
+      <ul>
+        <li><strong>Lipólise</strong> ativa no tecido adiposo</li>
+        <li>AGL = combustível principal na Flow</li>
+        <li>Glicerol → gluconeogênese</li>
+        <li>Cetogênese moderada</li>
+        <li>Triglicerídeos plasmáticos sobem</li>
+        <li>Coração e músculo usam AGL</li>
+      </ul>
+    </div>
+  </div>
+  <div class="alerta al-roxo"><span style="font-size:22px;flex-shrink:0">🔄</span><div class="alerta-txt"><h5>Ciclo de Cori — Para a Prova!</h5>Músculo (anaerobiose) → produz <strong>lactato</strong> → lactato vai ao fígado → fígado converte em <strong>glicose</strong> (gluconeogênese) → glicose volta ao músculo. Custa energia (6 ATP para fazer glicose, só 2 são gerados pelo músculo), mas mantém a glicemia. O corpo "perde energia" no processo mas sobrevive!</div></div>
+  <div class="destaque">
+    <div class="dtit">💀 Balanço Nitrogenado Negativo — A Conta do Músculo</div>
+    <table class="tabela" style="margin-bottom:0">
+      <tr><th>Situação</th><th>Perda de N²/dia</th><th>Equivale a músculo</th></tr>
+      <tr><td>Cirurgia menor</td><td>~5 g N/dia</td><td>~150–200 g músculo/dia</td></tr>
+      <tr><td>Cirurgia de grande porte</td><td>~10–15 g N/dia</td><td><strong>~300–450 g músculo/dia!</strong></td></tr>
+      <tr><td>Grande queimado</td><td>~20–30 g N/dia</td><td>~600–900 g músculo/dia</td></tr>
+    </table>
+    <p style="margin-top:10px;font-size:13px">→ Por isso a <strong>nutrição enteral precoce (24–48h)</strong> é fundamental. Proteína: 1,5–2 g/kg/dia.</p>
+  </div>
+  <div class="quiz">
+    <div class="quiz-header">🧪 Quiz da Seção 07</div>
+    <div class="quiz-q">Qual é o principal aminoácido liberado do músculo para a gluconeogênese hepática no trauma?</div>
+    <div class="quiz-ops">
+      <button class="quiz-op" onclick="resp(this,'e','fb7')"><div class="op-letra">A</div>Leucina — o principal aminoácido de cadeia ramificada muscular</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb7')"><div class="op-letra">B</div>Glicina — o menor aminoácido, facilita transporte</button>
+      <button class="quiz-op" onclick="resp(this,'c','fb7')"><div class="op-letra">C</div>Alanina — transporta nitrogênio do músculo para o fígado e é convertida em glicose</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb7')"><div class="op-letra">D</div>Glutamina — vai principalmente para o fígado e vira glicose</button>
+    </div>
+    <div class="quiz-fb" id="fb7">✅ <strong>Correto!</strong> A Alanina é o principal aminoácido gluconeogênico. O músculo sintetiza alanina a partir de piruvato + nitrogênio (transaminação) e envia ao fígado, que a converte em glicose. A Glutamina também é importante mas vai principalmente para o intestino (manutenção da barreira) e células imunes (combustível).</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ant" onclick="ant()">← Anterior</button><button class="btn btn-prox" onclick="prox()">Próxima Seção →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 8 — CONVALESCENÇA ════ -->
+<div class="step" id="step-8">
+  <div class="sec-header" style="background:linear-gradient(135deg,#065f46,#059669)">
+    <div class="sec-num">Seção 08 de 10</div>
+    <div class="sec-title">Convalescença — A Recuperação e o Retorno ao Anabolismo</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">Se o paciente supera a fase aguda, começa a <strong>convalescença</strong> — o período de recuperação. O corpo passa do catabolismo intenso para o anabolismo gradual. É quando o paciente "vira a chave" e começa a reconstruir o que foi destruído. Mas leva tempo e recursos (nutrição)!</div></div>
+  <div class="analogy"><span style="font-size:22px;flex-shrink:0">🏗️</span><div class="analogy-txt"><strong>Analogia da Reconstrução Pós-Guerra:</strong> A Fase Ebb é a invasão. A Flow catabólica é a batalha intensa. A Convalescença é a reconstrução pós-guerra: vai devagar, precisa de material (nutrição), mão de obra (hormônios anabólicos) e tempo. Cortar o suprimento (jejum) = reconstrução parada!</div></div>
+  <table class="tabela">
+    <tr><th>Parâmetro</th><th>Fase Aguda (Flow Catabólica)</th><th>Convalescença (Flow Anabólica)</th></tr>
+    <tr><td><strong>Cortisol</strong></td><td>Muito elevado</td><td>Normaliza progressivamente</td></tr>
+    <tr><td><strong>Insulina</strong></td><td>Resistência periférica</td><td>Sensibilidade restaurada</td></tr>
+    <tr><td><strong>GH / IGF-1</strong></td><td>GH alto, IGF-1 baixo (resistência)</td><td>IGF-1 sobe → anabolismo muscular</td></tr>
+    <tr><td><strong>Testosterona</strong></td><td>Suprimida</td><td>Recupera — síntese proteica</td></tr>
+    <tr><td><strong>Balanço N²</strong></td><td>Muito negativo (-10 a -15g/dia)</td><td>Retorna ao positivo</td></tr>
+    <tr><td><strong>Síntese proteica</strong></td><td>Catabolismo predomina</td><td>Síntese supera catabolismo</td></tr>
+  </table>
+  <div class="alerta al-laranja"><span style="font-size:22px;flex-shrink:0">⚠️</span><div class="alerta-txt"><h5>Fatores que PROLONGAM o Catabolismo e Atrasam a Recuperação</h5>Dor não controlada (perpetua eixo HHS) • Infecção/sepse (novo estímulo inflamatório) • Jejum prolongado (sem substrato para anabolismo) • Imobilização (atrofia por desuso) • Desnutrição prévia (reservas já esgotadas) • Complicações cirúrgicas (nova resposta ao estresse)</div></div>
+  <div class="destaque" style="background:var(--verde-bg);border-color:var(--verde-bx)">
+    <div class="dtit" style="color:var(--verde)">🏆 Protocolo ERAS — Acelerar a Convalescença</div>
+    <div style="display:grid;gap:6px;margin-top:4px">
+      <div class="eras-item"><div class="eras-num">1</div><div class="eras-txt"><strong>Carga de CHO pré-op (2h antes)</strong><span>Reduz resistência à insulina, melhora balanço nitrogenado pós-op</span></div></div>
+      <div class="eras-item"><div class="eras-num">2</div><div class="eras-txt"><strong>Jejum reduzido (2h líquidos, 6h sólidos)</strong><span>Evita catabolismo pré-op desnecessário e gastroparesia</span></div></div>
+      <div class="eras-item"><div class="eras-num">3</div><div class="eras-txt"><strong>Analgesia multimodal / epidural</strong><span>Bloqueia via aferente → menos cortisol/catecolaminas</span></div></div>
+      <div class="eras-item"><div class="eras-num">4</div><div class="eras-txt"><strong>Nutrição enteral precoce (24–48h)</strong><span>Aporta substrato, mantém barreira intestinal, reduz proteólise</span></div></div>
+      <div class="eras-item"><div class="eras-num">5</div><div class="eras-txt"><strong>Mobilização precoce (fisio D1)</strong><span>Estimula síntese proteica muscular, reduz atrofia por desuso</span></div></div>
+      <div class="eras-item"><div class="eras-num">6</div><div class="eras-txt"><strong>Cirurgia minimamente invasiva</strong><span>Menor trauma → menor resposta metabólica geral</span></div></div>
+      <div class="eras-item" style="border-bottom:none"><div class="eras-num">7</div><div class="eras-txt"><strong>Controle glicêmico (140–180 mg/dL)</strong><span>Reduz infecções, falência orgânica e mortalidade pós-op</span></div></div>
+    </div>
+  </div>
+  <div class="quiz">
+    <div class="quiz-header">🧪 Quiz da Seção 08</div>
+    <div class="quiz-q">Qual fator PROLONGA o estado catabólico e ATRASA a convalescença no pós-op?</div>
+    <div class="quiz-ops">
+      <button class="quiz-op" onclick="resp(this,'e','fb8')"><div class="op-letra">A</div>Nutrição enteral precoce nas primeiras 48h com proteína 1.5g/kg/dia</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb8')"><div class="op-letra">B</div>Anestesia peridural durante o intraoperatório</button>
+      <button class="quiz-op" onclick="resp(this,'c','fb8')"><div class="op-letra">C</div>Infecção / sepse pós-operatória</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb8')"><div class="op-letra">D</div>Mobilização e fisioterapia no primeiro dia pós-op</button>
+    </div>
+    <div class="quiz-fb" id="fb8">✅ <strong>Exato!</strong> Infecção/sepse lança NOVO estímulo inflamatório, eleva novamente cortisol, citocinas e catecolaminas, perpetuando o catabolismo. Os outros itens são estratégias do protocolo ERAS que ACELERAM a convalescença!</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ant" onclick="ant()">← Anterior</button><button class="btn btn-prox" onclick="prox()">Próxima Seção →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 9 — SIRS ════ -->
+<div class="step" id="step-9">
+  <div class="sec-header" style="background:linear-gradient(135deg,#7c3aed,#a855f7)">
+    <div class="sec-num">Seção 09 de 10</div>
+    <div class="sec-title">SIRS — Síndrome de Resposta Inflamatória Sistêmica</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">A resposta inflamatória local é útil e necessária. Mas quando ela "transborda" para a circulação sistêmica e fica excessiva, gera o <strong>SIRS</strong>. Entender o SIRS é saber quando a resposta normal se torna patológica — e quando você precisa agir!</div></div>
+  <div class="analogy"><span style="font-size:22px;flex-shrink:0">🌊</span><div class="analogy-txt"><strong>Analogia do Transbordamento:</strong> O incêndio local (inflamação local) é controlado pelos bombeiros (imunidade local). O SIRS é quando o incêndio fica tão grande que o fumaça (citocinas) chega em toda a cidade — o problema sai do controle local e vira emergência sistêmica.</div></div>
+  <div class="cito-grid">
+    <div class="cito-card">
+      <div class="cito-nome">TNF-α</div>
+      <div class="cito-apelido">🥇 Primeira a aparecer</div>
+      <ul class="cito-ef">
+        <li><strong>Ativa NF-κB</strong></li>
+        <li>Proteólise muscular</li>
+        <li>Febre e anorexia</li>
+        <li>Ativação endotelial</li>
+        <li>Pode causar choque</li>
+      </ul>
+    </div>
+    <div class="cito-card">
+      <div class="cito-nome">IL-1β</div>
+      <div class="cito-apelido">🌡️ Pirógeno endógeno</div>
+      <ul class="cito-ef">
+        <li><strong>Febre central</strong></li>
+        <li>Ativa linfócitos T</li>
+        <li>Estimula ACTH → cortisol</li>
+        <li>Ativa síntese de IL-6</li>
+        <li>Coestimulador imune</li>
+      </ul>
+    </div>
+    <div class="cito-card">
+      <div class="cito-nome">IL-6</div>
+      <div class="cito-apelido">📊 Marcador de gravidade</div>
+      <ul class="cito-ef">
+        <li><strong>Estimula fígado → PCR</strong></li>
+        <li>Pico 4–6h pós-trauma</li>
+        <li>Fibrinogênio, ferritina</li>
+        <li>Leucocitose e trombocitose</li>
+        <li>Prediz complicações</li>
+      </ul>
+    </div>
+    <div class="cito-card cito-anti">
+      <div class="cito-nome">IL-10</div>
+      <div class="cito-apelido">🛑 Anti-inflamatória</div>
+      <ul class="cito-ef">
+        <li><strong>Inibe TNF-α e IL-1</strong></li>
+        <li>Regula a cascata</li>
+        <li>Liberada por Treg</li>
+        <li>Pode causar imunoSSUPRESSÃO</li>
+        <li>Freio natural do SIRS</li>
+      </ul>
+    </div>
+  </div>
+  <div class="destaque" style="background:var(--verm-bg);border-color:var(--verm-bx)">
+    <div class="dtit" style="color:var(--vermelho)">🚨 Critérios Diagnósticos do SIRS (2 de 4)</div>
+    <div class="sirs-grid" style="margin-top:10px">
+      <div class="sirs-card"><div class="sirs-ico">🌡️</div><div class="sirs-nome">Temperatura</div><div class="sirs-val">&gt;38°C ou &lt;36°C</div></div>
+      <div class="sirs-card"><div class="sirs-ico">💓</div><div class="sirs-nome">Freq. Cardíaca</div><div class="sirs-val">&gt;90 bpm</div></div>
+      <div class="sirs-card"><div class="sirs-ico">🫁</div><div class="sirs-nome">Freq. Respiratória</div><div class="sirs-val">&gt;20 rpm ou PaCO₂ &lt;32 mmHg</div></div>
+      <div class="sirs-card"><div class="sirs-ico">🩸</div><div class="sirs-nome">Leucócitos</div><div class="sirs-val">&gt;12.000 ou &lt;4.000 ou &gt;10% bastões</div></div>
+    </div>
+  </div>
+  <div class="destaque">
+    <div class="dtit">📈 A Cascata SIRS → Sepse → Choque</div>
+    <table class="tabela" style="margin-bottom:0">
+      <tr><th>Termo</th><th>Definição</th><th>Mortalidade</th></tr>
+      <tr><td><strong>SIRS</strong></td><td>2 de 4 critérios, sem foco infeccioso</td><td>Baixa se isolado</td></tr>
+      <tr><td><strong>Sepse</strong></td><td>SIRS + infecção documentada ou suspeita</td><td>10–20%</td></tr>
+      <tr><td><strong>Sepse Grave</strong></td><td>Sepse + disfunção orgânica</td><td>20–40%</td></tr>
+      <tr><td><strong>Choque Séptico</strong></td><td>Sepse grave + hipotensão refratária</td><td>40–60%</td></tr>
+      <tr><td><strong>FMO</strong></td><td>Disfunção de 2+ órgãos simultâneos</td><td>&gt;60%</td></tr>
+    </table>
+  </div>
+  <div class="alerta al-laranja"><span style="font-size:22px;flex-shrink:0">⚠️</span><div class="alerta-txt"><h5>SIRS Pós-Op é NORMAL até D2–D3!</h5>Todo paciente em pós-op de cirurgia de grande porte terá SIRS. Febre até 38.5°C nos primeiros 2–3 dias, leucocitose, taquicardia leve — são <strong>esperados!</strong> Preocupe-se se: febre >38.5°C após dia 3, ou piora clínica, ou novo foco (infecção, deiscência de anastomose).</div></div>
+  <div class="quiz">
+    <div class="quiz-header">🧪 Quiz da Seção 09</div>
+    <div class="quiz-q">Qual citocina é o PRINCIPAL marcador de gravidade do trauma e estimula o fígado a produzir PCR?</div>
+    <div class="quiz-ops">
+      <button class="quiz-op" onclick="resp(this,'e','fb9')"><div class="op-letra">A</div>TNF-α — porque é a primeira a aparecer e mais potente</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb9')"><div class="op-letra">B</div>IL-1β — porque é o principal pirógeno endógeno</button>
+      <button class="quiz-op" onclick="resp(this,'c','fb9')"><div class="op-letra">C</div>IL-6 — porque estimula diretamente a síntese hepática de PCR e fibrinogênio e tem pico 4–6h</button>
+      <button class="quiz-op" onclick="resp(this,'e','fb9')"><div class="op-letra">D</div>IL-10 — porque regula toda a cascata inflamatória</button>
+    </div>
+    <div class="quiz-fb" id="fb9">✅ <strong>Correto!</strong> IL-6 é o principal indutor hepático das proteínas de fase aguda (PCR, fibrinogênio, ferritina). Tem pico 4–6h após o trauma e correlaciona com a gravidade. PCR elevada no D2–D3 pós-op é NORMAL. Persistência ou novo pico no D5+ = investigar complicação infecciosa!</div>
+  </div>
+  <div class="nav-btns"><button class="btn btn-ant" onclick="ant()">← Anterior</button><button class="btn btn-prox" onclick="prox()">Próxima Seção →</button></div>
+</div>
+
+<!-- ════ SEÇÃO 10 — CONCLUSÕES + RESUMÃO FINAL ════ -->
+<div class="step" id="step-10">
+  <div class="sec-header" style="background:linear-gradient(135deg,#14532d,#15803d)">
+    <div class="sec-num">Seção 10 de 10 — FINAL</div>
+    <div class="sec-title">Conclusões + Resumão Final para a Prova</div>
+  </div>
+  <div class="prof"><div class="prof-ico">👨‍🏫</div><div class="prof-txt">Chegamos ao fim! Agora vou te dar o <strong>resumão completo</strong> — tudo que você precisa saber para a prova de amanhã em uma única seção. Leia isso algumas vezes antes de dormir. Você está pronto(a)!</div></div>
+
+  <!-- RESUMÃO FINAL -->
+  <div class="resumao">
+    <div class="resumao-header">📋 RESUMÃO COMPLETO — Respuesta Metabólica al Traumatismo Quirúrgico</div>
+    <div class="resumao-items">
+      <div class="resumao-item"><div class="resumao-num">01</div><div class="resumao-c"><h4>Definição</h4><p>Série de reações FISIOLÓGICAS coordenadas (nervoso + hormonal + imune) ao trauma cirúrgico. Objetivo: mobilizar energia, manter homeostase e reparar o dano. Acontece em qualquer cirurgia.</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">02</div><div class="resumao-c"><h4>Estímulos Locais</h4><p>DAMPs ativam macrófagos via TLR → inflamação estéril. Nociceptores ativados. Prostaglandinas, histamina, bradicinina → sinais de Celsus. Complemento e coagulação ativados.</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">03</div><div class="resumao-c"><h4>Estímulos Sistêmicos</h4><p>Hipovolemia → SRAA + ADH. Citocinas circulantes → fase aguda hepática. Albumina cai (reactante NEGATIVO). PCR, fibrinogênio sobem (reactantes POSITIVOS). Albumina baixa ≠ só desnutrição!</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">04</div><div class="resumao-c"><h4>Vias Aferentes</h4><p>3 vias: Neural (rápida, ocorre mesmo sob AG), Humoral (citocinas → hipotálamo), Endócrina (retroalimentação). Epidural &gt; anestesia geral em atenuar resposta metabólica!</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">05</div><div class="resumao-c"><h4>Hormônios que SOBEM — "CAGA"</h4><p>Cortisol ↑↑ (principal) • Adrenalina ↑↑ (rápida) • Glucagon ↑↑ (gluconeogênese) • ADH ↑↑ (oligúria). Mais: Aldosterona ↑, GH ↑. Insulina: RESISTÊNCIA PERIFÉRICA → hiperglicemia de estresse!</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">06</div><div class="resumao-c"><h4>Hormônios que CAEM</h4><p>T3/T4 caem — "Síndrome do eutireóideo doente" (T3↓, rT3↑). NÃO tratar! É adaptação. Testosterona cai. IGF-1 cai apesar do GH alto (resistência).</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">07</div><div class="resumao-c"><h4>Fase EBB (0–24h)</h4><p>HIPOmetabolismo, hipotermia, débito cardíaco cai, má perfusão, lactato alto, oligúria. É NORMAL e esperado. Glicemia paradoxalmente alta.</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">08</div><div class="resumao-c"><h4>Fase FLOW (24h → semanas)</h4><p>HIPERmetabolismo, febre, débito cardíaco sobe, catabolismo intenso. Subfases: Catabólica (D1–5, perde músculo) e Anabólica (semanas–meses, recuperação). GER aumenta +10% (cirurgia menor) a +150% (grande queimado).</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">09</div><div class="resumao-c"><h4>Substrato Metabólico</h4><p>Carboidratos: glicogenólise + gluconeogênese (substrato: alanina, lactato [Ciclo de Cori], glicerol). Proteínas: proteólise → alanina (fígado) e glutamina (intestino). Gordura: lipólise → AGL (principal combustível sistêmico na Flow).</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">10</div><div class="resumao-c"><h4>Balanço Nitrogenado Negativo</h4><p>Cirurgia maior: -10 a 15 g N/dia ≈ 300–450g de músculo/dia! Nutrição enteral precoce (24–48h), proteína 1,5–2 g/kg/dia. Sem nutrição = catabolismo sem freio.</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">11</div><div class="resumao-c"><h4>Citocinas do SIRS</h4><p>TNF-α (primeira, ativa NF-κB) → IL-1β (pirógeno endógeno) → IL-6 (marcador de gravidade, sobe PCR — pico 4–6h) → IL-10 (anti-inflamatória, freio da cascata).</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">12</div><div class="resumao-c"><h4>Critérios SIRS (2 de 4)</h4><p>Temperatura &gt;38°C ou &lt;36°C | FC &gt;90 bpm | FR &gt;20 rpm ou PaCO₂ &lt;32 | Leucócitos &gt;12.000 ou &lt;4.000 ou &gt;10% bastões. SIRS pós-op até D2–D3 é NORMAL!</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">13</div><div class="resumao-c"><h4>Convalescença</h4><p>Normalização hormonal progressiva, IGF-1 e testosterona sobem, balanço N² positivo. Atrasam: infecção, dor, imobilização, jejum, complicações. ERAS acelera!</p></div></div>
+      <div class="resumao-item"><div class="resumao-num">14</div><div class="resumao-c"><h4>Protocolo ERAS (para prova!)</h4><p>CHO pré-op + jejum reduzido + analgesia multimodal/epidural + nutrição enteral precoce + mobilização D1 + cirurgia minimamente invasiva + controle glicêmico (140–180 mg/dL).</p></div></div>
+    </div>
+  </div>
+
+  <!-- QUIZ FINAL 3 PERGUNTAS -->
+  <div style="background:#fff;border:2px solid var(--azul-bx);border-radius:16px;padding:20px;margin-bottom:20px">
+    <div style="font-weight:900;font-size:15px;color:var(--azul);margin-bottom:16px">🎯 Quiz Final — 3 Perguntas Difíceis</div>
+    <div class="quiz" style="margin-bottom:14px;background:var(--cinza-bg)">
+      <div class="quiz-header">Questão 1/3</div>
+      <div class="quiz-q">Epidural é SUPERIOR à anestesia geral em reduzir a resposta metabólica porque:</div>
+      <div class="quiz-ops">
+        <button class="quiz-op" onclick="resp(this,'e','fqf1')"><div class="op-letra">A</div>Induz hipotermia controlada que suprime o metabolismo</button>
+        <button class="quiz-op" onclick="resp(this,'c','fqf1')"><div class="op-letra">B</div>Bloqueia a via aferente neural antes de chegar ao hipotálamo → menos ativação do eixo HHS e SNS</button>
+        <button class="quiz-op" onclick="resp(this,'e','fqf1')"><div class="op-letra">C</div>As duas são equivalentes em relação à resposta metabólica</button>
+      </div>
+      <div class="quiz-fb" id="fqf1">✅ Epidural interrompe o nervo aferente → hipotálamo não recebe sinal → menos cortisol e adrenalina → menor catabolismo!</div>
+    </div>
+    <div class="quiz" style="margin-bottom:14px;background:var(--cinza-bg)">
+      <div class="quiz-header">Questão 2/3</div>
+      <div class="quiz-q">Paciente no D5 pós-sigmoidectomia: PCR=180, febre 38.8°C, leucocitose 15.000. O que isso indica?</div>
+      <div class="quiz-ops">
+        <button class="quiz-op" onclick="resp(this,'e','fqf2')"><div class="op-letra">A</div>SIRS fisiológico do pós-op — normal, não investigar</button>
+        <button class="quiz-op" onclick="resp(this,'c','fqf2')"><div class="op-letra">B</div>PCR persistente após D4 é sinal de alerta → investigar infecção ou deiscência de anastomose</button>
+        <button class="quiz-op" onclick="resp(this,'e','fqf2')"><div class="op-letra">C</div>Síndrome do eutireóideo doente causando febre</button>
+      </div>
+      <div class="quiz-fb" id="fqf2">✅ PCR alta + febre no D5 NÃO é normal! Pico fisiológico é D2–D3 e deve cair. Novo pico ou persistência após D4 = investigar: infecção de ferida, abscesso, pneumonia, ou deiscência de anastomose!</div>
+    </div>
+    <div class="quiz" style="background:var(--cinza-bg)">
+      <div class="quiz-header">Questão 3/3</div>
+      <div class="quiz-q">Por que damos nutrição enteral dentro de 24–48h após cirurgia de grande porte?</div>
+      <div class="quiz-ops">
+        <button class="quiz-op" onclick="resp(this,'e','fqf3')"><div class="op-letra">A</div>Para satisfazer a fome e melhorar o humor do paciente</button>
+        <button class="quiz-op" onclick="resp(this,'c','fqf3')"><div class="op-letra">B</div>Reduzir proteólise muscular intensa (400g músculo/dia!), manter barreira intestinal e modular resposta imune</button>
+        <button class="quiz-op" onclick="resp(this,'e','fqf3')"><div class="op-letra">C</div>Para aumentar a produção de citocinas e acelerar cicatrização</button>
+      </div>
+      <div class="quiz-fb" id="fqf3">✅ A proteólise no trauma queima ~300–450g de músculo/dia em cirurgia maior. Nutrição enteral precoce fornece substrato (proteínas 1.5–2g/kg/dia), mantém a barreira intestinal (glutamina) e modula a imunidade. É o principal pilar do suporte nutricional pós-op!</div>
+    </div>
+  </div>
+
+  <div class="alerta al-verde"><span style="font-size:24px;flex-shrink:0">🎉</span><div class="alerta-txt"><h5>Aula Completa! Você estudou tudo!</h5>10 seções • 13 quiz respondidos • Resumão final revisado. <strong>Boa prova amanhã — você está preparado(a)!</strong> 💪🩺</div></div>
+
+  <div class="nav-btns">
+    <button class="btn btn-ant" onclick="ant()">← Anterior</button>
+    <button class="btn btn-reiniciar" onclick="irPara(0)">🔄 Recomeçar do Início</button>
+  </div>
+</div>
+
+</div><!-- /aula -->
+
+<script>
+const TOTAL = 11; // 0..10
+let atual = 0;
+
+function updateUI(){
+  // steps
+  for(let i=0;i<TOTAL;i++){
+    const el=document.getElementById('step-'+i);
+    if(el) el.classList.toggle('visible', i===atual);
+  }
+  // progress
+  const pct = Math.round((atual/10)*100);
+  document.getElementById('prog').style.width = Math.max(5,pct)+'%';
+  const labels=['Início','01 · Introdução','02 · Estímulos Locais','03 · Estímulos Sistêmicos','04 · Vias Aferentes','05 · Neuroendócrina','06 · Fases Ebb/Flow','07 · Substrato Metabólico','08 · Convalescença','09 · SIRS','10 · Conclusões + Resumão'];
+  document.getElementById('prog-label').textContent=labels[atual]||'';
+  // dots
+  const dc=document.getElementById('dots-nav');
+  dc.innerHTML='';
+  for(let i=0;i<=10;i++){
+    const d=document.createElement('button');
+    d.className='dot'+(i===atual?' ativo':i<atual?' feito':'');
+    d.textContent=i===0?'🏠':i;
+    d.title=labels[i]||'';
+    d.onclick=()=>irPara(i);
+    dc.appendChild(d);
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function prox(){if(atual<10){atual++;updateUI();}}
+function ant(){if(atual>0){atual--;updateUI();}}
+function irPara(n){atual=n;updateUI();}
+
+function resp(el, tipo, fbId){
+  const container=el.closest('.quiz-ops');
+  container.querySelectorAll('.quiz-op').forEach(b=>{b.disabled=true;b.style.cursor='default';});
+  el.classList.add(tipo==='c'?'certa':'errada');
+  const fb=document.getElementById(fbId);
+  if(fb) fb.style.display='block';
+}
+
+updateUI();
+</script>
+</body>
+</html>
